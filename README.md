@@ -2,13 +2,17 @@
 
 # Agent Repo Doctor
 
-![版本](https://img.shields.io/badge/version-0.4.0-blue)
+![版本](https://img.shields.io/badge/version-0.5.0-blue)
 
 **给 Muse 的仓库审修技能：从证据化审查到主人授权后的修复、测试、验绿与推送核对。**
 
 先只读盘点并提交计划。批准仅覆盖明确列出的范围；写入、外发、语义/数据决定、本地提交和推送分别按技能中的授权点核准。未决分项不阻止独立获准的只读工作。适用于希望把仓库维护过程做成可复核闭环的个人智能体工作流。
 
 </div>
+
+## 这是什么
+
+给 Muse 的仓库维护技能：盘点项目、定位问题、做聚焦修复、补测试、本地验证后，再把改动交主人决定是否推送。流程支持并行派工、证据化查证门、对抗审查，以及通道撞限时轮换到其他可用模型通道。以上是流程设计说明，实际效果未独立验证。
 
 ## 工作闭环
 
@@ -44,20 +48,31 @@
 - 不读取或回显凭据内容。对凭据文件仅核对权限等必要属性；技能中的权限要求不代表环境已实测符合。
 - 纯 Markdown 指令与模板，不含可执行代码、脚本、安装钩子或捆绑二进制。此说明不保证下游工具或目标仓库安全。
 
-## 安装（占位命令）
-
-将 `<owner>` 替换为实际发布者；命令仅为格式示例，安装来源与可用性未验证。
+## 安装
 
 ```sh
-npx skills add <owner>/agent-repo-doctor
+npx skills add erick-hj010/agent-repo-doctor
 ```
+
+已验证 `npx skills add erick-hj010/agent-repo-doctor --list` 能列出本技能；实际装入各智能体环境的效果未验证。
 
 ## 包含内容
 
 - `SKILL.md`：入口路由、审查计划、主人确认、并行派工、修复复核、验绿与推送流程。
-- `references/`：审查清单、派工与通道轮换、验绿和推送核对表。
-- `examples/`：虚构脱敏的闭环记录与通道交接示例，不构成实测声明。
+- `references/`：审查清单、派工与通道轮换、派工模板、额度调度、验收清单与场景、验绿和推送核对表。
+- `examples/`：虚构脱敏的闭环、通道交接与轮换、并发修复、单仓审查记录，不构成实测声明。
 - `SECURITY.md`、`CHANGELOG.md`、`LICENSE`：安全边界、变更记录与许可信息。
+
+## 仓库结构
+
+```text
+agent-repo-doctor/
+├── SKILL.md
+├── README.md / README.en.md / README.ja.md
+├── SECURITY.md / CHANGELOG.md / LICENSE / SHA256SUMS
+├── references/   # 审查清单、派工与轮换、派工模板、额度调度、验收清单与场景、验绿推送
+└── examples/     # 虚构闭环、通道交接与轮换、并发修复、单仓审查记录
+```
 
 ## 验证状态
 

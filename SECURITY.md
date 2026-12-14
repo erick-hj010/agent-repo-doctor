@@ -6,11 +6,11 @@
 
 本技能包声称由 Markdown 指令、清单、模板与示例构成，不包含可执行代码、脚本、安装钩子或捆绑二进制。该声明仅覆盖下表所列、此次检查到的文件及其当前内容；不能据此推断拉取后的版本、依赖、技能加载器、调用模型、目标仓库或其他工具安全。声明应在每次发布时以完整文件清单及文件类型/内容检查复核；仅凭 README 或文件扩展名不足以证明。
 
-截至 2026-12-13 的本次检查，包内文件均为 Markdown 文档或 LICENSE 文本。未执行安装、加载器、运行时或目标仓库检查，相关行为一律未验证。README 的版本徽章和安装命令是文档内容，不是安装成功或兼容性的证据。
+截至 2026-12-14 的本次检查，包内文件均为 Markdown 文档或 LICENSE 文本。未执行安装、加载器、运行时或目标仓库检查，相关行为一律未验证。README 的版本徽章和安装命令是文档内容，不是安装成功或兼容性的证据。
 
 ## 文件清单
 
-- 审计日期：2026-12-13（UTC）。
+- 审计日期：2026-12-14（UTC）。
 - 审计基线：当前可读取的工作树；该目录未提供 Git 仓库元数据，因此分支和提交标识未验证。
 - 重扫方式：从包根目录运行 `rg --files --hidden -g '!.git/**' | sort` 生成完整路径清单；逐项检查文件类型与内容（例如 `file` 加文本读取），并与下表逐路径比对。检查新增、隐藏、非文本、脚本和二进制内容；发现未列文件或执行内容时，暂停零代码声明，更新清单与本审计日期。每次发布必须重新执行并记录所审基线。
 
@@ -26,6 +26,12 @@
 | `examples/example-rotation.md` | Markdown；虚构通道轮换示例 | 已读 | 结果未验证 |
 | `examples/example-security-fix.md` | Markdown；虚构安全修复示例 | 已读 | 结果未验证 |
 | `references/acceptance-scenarios.md` | Markdown；验收场景 | 已读 | 场景不是实测结果 |
+| `references/acceptance-checklist.md` | Markdown；验收清单 | 已读 | 清单不是实测结果 |
+| `references/dispatch-templates.md` | Markdown；派工模板库 | 已读 | 模板数字为经验默认值，须现场核验 |
+| `references/quota-scheduling.md` | Markdown；额度调度与通道轮换 | 已读 | 不代表任何服务商实际额度 |
+| `examples/channel-rotation.md` | Markdown；虚构通道轮换示例 | 已读 | 示例结果未验证 |
+| `examples/concurrency-bug-fix.md` | Markdown；虚构并发修复示例 | 已读 | 伪代码为示意，未实测 |
+| `examples/single-repo-audit.md` | Markdown；虚构单仓审查示例 | 已读 | 示例结果未验证 |
 | `README.md` | Markdown；中文说明 | 已读 | 含版本徽章、占位安装命令与安全描述，均非实测证据 |
 | `README.en.md` | Markdown；英文说明 | 已读 | AI 翻译；独立译审未验证，不声称逐句对照已核验 |
 | `README.ja.md` | Markdown；日文说明 | 已读 | AI 翻译；独立译审未验证，不声称逐句对照已核验 |

@@ -2,13 +2,17 @@
 
 # Agent Repo Doctor
 
-![Version](https://img.shields.io/badge/version-0.4.0-blue)
+![Version](https://img.shields.io/badge/version-0.5.0-blue)
 
 **A repository repair workflow for Muse: evidence based review, owner approved fixes, tests, local verification, and push checks.**
 
 It starts with a read only inventory and a proposed plan. Approval covers only the explicitly listed scope; writes, external sharing, semantic or data decisions, local commits, and pushes each require approval at their respective gates in the skill. Unresolved items do not block independent, approved read only work. Built for personal agent workflows that need a repository maintenance process others can inspect.
 
 </div>
+
+## What it is
+
+Agent Repo Doctor is a skill for Muse, a personal AI agent. It guides Muse through a repository maintenance workflow: inspect the project, identify issues, make focused repairs, add or update tests, and verify the result before proposing changes for delivery. The workflow supports parallel task assignment, evidence-based verification gates, adversarial review, and switching to another available model channel when a channel reaches its limit. These are intended workflow capabilities; effectiveness has not been independently verified.
 
 ## Closed loop
 
@@ -44,20 +48,31 @@ Each finding links to evidence. Work that was not run, is blocked, or cannot be 
 - Do not read or echo credential contents. Check only necessary properties such as file permissions; a permission requirement in these instructions is not evidence that an environment meets it.
 - This package consists of Markdown instructions and templates, with no executable code, scripts, install hooks, or bundled binaries. This does not establish that downstream tools or target repositories are safe.
 
-## Install (placeholder command)
-
-Replace `<owner>` with the actual publisher. This command is a format example; its source and availability are unverified.
+## Install
 
 ```sh
-npx skills add <owner>/agent-repo-doctor
+npx skills add erick-hj010/agent-repo-doctor
 ```
+
+Listing the skill with `npx skills add erick-hj010/agent-repo-doctor --list` has been verified; a full install into a given agent environment is unverified.
 
 ## Package contents
 
 - `SKILL.md`: entry routes, review plan, owner approval, parallel work, patch review, verification, and push workflow.
-- `references/`: review checklist, delegation and channel handoff, and verification and push checklist.
-- `examples/`: fictional, sanitized workflow and channel handoff records; they do not claim real test results.
+- `references/`: review checklist, delegation and channel handoff, dispatch templates, quota scheduling, acceptance checklist and scenarios, and verification and push checklist.
+- `examples/`: fictional, sanitized closed-loop, channel handoff and rotation, concurrency bug-fix, and single-repository audit records; they do not claim real test results.
 - `SECURITY.md`, `CHANGELOG.md`, `LICENSE`: security boundaries, change history, and license information.
+
+## Repository layout
+
+```text
+agent-repo-doctor/
+├── SKILL.md
+├── README.md / README.en.md / README.ja.md
+├── SECURITY.md / CHANGELOG.md / LICENSE / SHA256SUMS
+├── references/   # checklists, delegation, dispatch templates, quota scheduling, acceptance
+└── examples/     # fictional closed-loop, handoff, rotation, concurrency and audit records
+```
 
 ## Verification status
 

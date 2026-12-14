@@ -1,7 +1,7 @@
 ---
 name: agent-repo-doctor
-version: 0.4.0
-description: "Muse 的仓库医生。主人要求审查仓库、接续审修、核对 README 宣称、修复并补测试、验绿或推送前核对时使用。English triggers: repo doctor, repository audit, review and fix a repo, add regression tests, verify green, check before push. 普通代码问答无需启动整套流程。"
+version: 0.5.0
+description: "审查、修复主人仓库并补测试验绿时用（仓库医生、审修仓库、推送前核对；repo doctor, repository audit, verify green）；普通代码问答、单文件改bug不用整套流程。"
 ---
 
 # Agent Repo Doctor｜仓库医生
@@ -44,9 +44,9 @@ description: "Muse 的仓库医生。主人要求审查仓库、接续审修、�
 **配套材料**（路径相对本技能目录）
 
 - 审查时逐栏用 [审查清单](references/review-checklist.md)。只读任务的基线、时间和发现只记在回复或既有获准位置，不创建或更新文件。
-- 派工、限流、交接时用 [派工与轮换模板](references/delegation-and-rotation.md)。
-- 验收和交付时用 [验绿与推送核对表](references/green-and-push.md)。
-- 需要记录样式时看 [闭环示例](examples/closed-loop.md) 和 [通道交接示例](examples/channel-handoff.md)。
+- 派工、限流、交接时用 [派工与轮换模板](references/delegation-and-rotation.md)、[派工模板库](references/dispatch-templates.md) 和 [额度调度与通道轮换](references/quota-scheduling.md)。
+- 验收和交付时用 [验绿与推送核对表](references/green-and-push.md)、[验收清单](references/acceptance-checklist.md) 和 [验收场景](references/acceptance-scenarios.md)。
+- 需要记录样式时看 [闭环示例](examples/closed-loop.md)、[通道交接示例](examples/channel-handoff.md)、[通道轮换示例](examples/channel-rotation.md)、[并发修复示例](examples/concurrency-bug-fix.md) 和 [单仓审查示例](examples/single-repo-audit.md)。
 - 数据边界见 [安全说明](SECURITY.md)。示例全部按虚构脱敏材料处理，禁止沿用其中的结果。
 
 ## 与 verify-gate 的关系
