@@ -1,5 +1,7 @@
 # 并发写入故障：脱敏演练案例
 
+
+> 本文件为并发修复正本示例；`example-concurrency.md` 为简版。台账内部态 done/pending/unknown 映射到单项状态词表（通过/未通过/未验证/不适用）：done=通过（附证据）、pending/unknown=未验证。
 > **性质：**以下仓库、代码、运行记录和推送过程均为虚构示例，不代表真实仓库或已执行操作。文中“120 并发”等数字是任务设定的验收目标，不是实测结果；限长阈值是经验默认值，需由仓库所有者按业务调整。
 
 ## 案例背景
@@ -24,14 +26,18 @@
 constant MAX_BODY_BYTES = configured_limit  # 经验默认值须由本地测量与业务确认
 
 function read_bounded_stream(stream):
-    chunks = []
+    # 按剩余配额增量读：单次读取不超过剩余额度，增量解析，
+    # 任一时刻缓冲有界；超限立即拒绝且零提交。限解码展开与嵌套深度。
+    parser = incremental_parser(max_depth=configured_depth_limit)
     total = 0
-    while chunk = await stream.next():
+    while total <= MAX_BODY_BYTES:
+        chunk = await stream.read_at_most(MAX_BODY_BYTES + 1 - total)
+        if chunk is EOF: break
         total += byte_length(chunk)
         if total > MAX_BODY_BYTES:
-            raise PayloadTooLarge
-        chunks.append(chunk)
-    return parse(chunks)
+            raise PayloadTooLarge   # 不交付已读部分，不提交
+        parser.feed(chunk)          # 增量解析，不全量缓冲后 parse
+    return parser.finish()
 
 async function append(request):
     payload = await read_bounded_stream(request.body)
@@ -43,12 +49,14 @@ async function append(request):
 
         next_sequence = state.last_sequence + 1
         record = make_record(next_sequence, payload)
-        await state.storage.write_atomically(record, key)
+        # 幂等键与结果须同事务落库：存储层对 key 建唯一约束，
+        # 键、序号、记录与结果原子提交；跨进程亦然，进程内锁不够。
+        await state.storage.write_atomically(record, key, unique_constraint=key)
         return record
     )
 ```
 
-串行化必须覆盖序号分配与持久化提交的完整临界区。若服务运行于多个进程或多个节点，进程内互斥锁不够；应使用存储层事务、唯一约束或具备一致性保证的队列，并以故障注入和并发测试验证。此部署条件在示例中未证实。
+重试须用新流/新请求体，不得重用已消费的请求流；同键异体按冲突处理。串行化必须覆盖序号分配与持久化提交的完整临界区。若服务运行于多个进程或多个节点，进程内互斥锁不够；应使用存储层事务、唯一约束或具备一致性保证的队列，并以故障注入和并发测试验证。此部署条件在示例中未证实。
 
 ## 虚构压测脚本骨架
 

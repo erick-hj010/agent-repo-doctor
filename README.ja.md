@@ -2,7 +2,7 @@
 
 # Agent Repo Doctor
 
-![バージョン](https://img.shields.io/badge/version-0.5.0-blue)
+![バージョン](https://img.shields.io/badge/version-0.5.1-blue)
 
 **Muse 向けのリポジトリ修復ワークフローです。根拠に基づくレビューから、所有者の承認後の修正、テスト、ローカル検証、push 確認までを扱います。**
 

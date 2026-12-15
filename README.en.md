@@ -2,7 +2,7 @@
 
 # Agent Repo Doctor
 
-![Version](https://img.shields.io/badge/version-0.5.0-blue)
+![Version](https://img.shields.io/badge/version-0.5.1-blue)
 
 **A repository repair workflow for Muse: evidence based review, owner approved fixes, tests, local verification, and push checks.**
 

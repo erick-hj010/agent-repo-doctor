@@ -2,7 +2,7 @@
 
 # Agent Repo Doctor
 
-![版本](https://img.shields.io/badge/version-0.5.0-blue)
+![版本](https://img.shields.io/badge/version-0.5.1-blue)
 
 **给 Muse 的仓库审修技能：从证据化审查到主人授权后的修复、测试、验绿与推送核对。**
 
@@ -61,7 +61,11 @@ npx skills add erick-hj010/agent-repo-doctor
 - `SKILL.md`：入口路由、审查计划、主人确认、并行派工、修复复核、验绿与推送流程。
 - `references/`：审查清单、派工与通道轮换、派工模板、额度调度、验收清单与场景、验绿和推送核对表。
 - `examples/`：虚构脱敏的闭环、通道交接与轮换、并发修复、单仓审查记录，不构成实测声明。
-- `SECURITY.md`、`CHANGELOG.md`、`LICENSE`：安全边界、变更记录与许可信息。
+- `SECURITY.md`、`CHANGELOG.md`、`LICENSE`、`SHA256SUMS`：安全边界、变更记录、许可信息与文件校验值清单。
+
+## 校验文件完整性
+
+在仓库根目录运行 `sha256sum -c SHA256SUMS` 可核对清单内文件未被改动；`SHA256SUMS` 不含自身。校验通过只证明文件与清单一致，不证明内容安全或已实测。
 
 ## 仓库结构
 
